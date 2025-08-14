@@ -1,0 +1,8 @@
+@output hasParent .
+@output grandparent .
+
+hasParent(alice, john).
+hasParent(bob, john).
+hasParent(john, grandpa).
+
+grandparent(?X, ?Z) :- hasParent(?X, ?Y), hasParent(?Y, ?Z).

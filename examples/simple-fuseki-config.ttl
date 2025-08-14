@@ -1,0 +1,26 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ja:      <http://jena.hpl.hp.com/2005/11/Assembler#> .
+@prefix fuseki:  <http://jena.apache.org/fuseki#> .
+@prefix :        <#> .
+
+# Simple Fuseki server configuration with standard RDFS reasoning
+:service rdf:type fuseki:Service ;
+    fuseki:name "simple-reasoned" ;
+    fuseki:serviceQuery "sparql" ;
+    fuseki:serviceUpdate "update" ;
+    fuseki:serviceReadWriteGraphStore "data" ;
+    fuseki:dataset :dataset .
+
+# Dataset with RDFS inference
+:dataset rdf:type ja:DatasetTxnMem ;
+    ja:defaultGraph :infGraph .
+
+# Inference graph using RDFS reasoner
+:infGraph rdf:type ja:InfModel ;
+    ja:reasoner ja:RDFSRuleReasoner ;
+    ja:baseModel :baseModel .
+
+# Base model with sample data
+:baseModel rdf:type ja:MemoryModel ;
+    ja:data <file:examples/sample-data.ttl> .

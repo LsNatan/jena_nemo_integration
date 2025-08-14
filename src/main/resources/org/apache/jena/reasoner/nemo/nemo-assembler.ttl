@@ -1,0 +1,59 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ja:    <http://jena.hpl.hp.com/2005/11/Assembler#> .
+@prefix nemo:  <http://nemo.org/reasoner#> .
+
+# Nemo Reasoner Type Definition
+nemo:NemoReasoner rdf:type rdfs:Class ;
+    rdfs:subClassOf ja:Object ;
+    rdfs:label "Nemo Reasoner" ;
+    rdfs:comment "A datalog reasoner based on the Nemo engine" .
+
+# Nemo Inference Graph Type Definition  
+nemo:NemoInfGraph rdf:type rdfs:Class ;
+    rdfs:subClassOf ja:InfModel ;
+    rdfs:label "Nemo Inference Graph" ;
+    rdfs:comment "An inference graph powered by Nemo reasoner" .
+
+# Nemo Dataset Type Definition
+nemo:NemoDataset rdf:type rdfs:Class ;
+    rdfs:subClassOf ja:Dataset ;
+    rdfs:label "Nemo Dataset" ;
+    rdfs:comment "A dataset with Nemo-based inference" .
+
+# Property definitions
+nemo:rulesFile rdf:type rdf:Property ;
+    rdfs:label "rules file" ;
+    rdfs:comment "Path to a file containing Nemo datalog rules" ;
+    rdfs:domain nemo:NemoReasoner ;
+    rdfs:range rdfs:Literal .
+
+nemo:rulesText rdf:type rdf:Property ;
+    rdfs:label "rules text" ;
+    rdfs:comment "Nemo datalog rules as inline text" ;
+    rdfs:domain nemo:NemoReasoner ;
+    rdfs:range rdfs:Literal .
+
+nemo:baseGraph rdf:type rdf:Property ;
+    rdfs:label "base graph" ;
+    rdfs:comment "The base graph for inference" ;
+    rdfs:domain nemo:NemoInfGraph ;
+    rdfs:range ja:Graph .
+
+nemo:schemaGraph rdf:type rdf:Property ;
+    rdfs:label "schema graph" ;
+    rdfs:comment "The schema/tbox graph" ;
+    rdfs:domain nemo:NemoReasoner ;
+    rdfs:range ja:Graph .
+
+nemo:derivationLogging rdf:type rdf:Property ;
+    rdfs:label "derivation logging" ;
+    rdfs:comment "Enable derivation logging" ;
+    rdfs:domain nemo:NemoReasoner ;
+    rdfs:range rdfs:Literal .
+
+nemo:generateRDFSRules rdf:type rdf:Property ;
+    rdfs:label "generate RDFS rules" ;
+    rdfs:comment "Automatically generate RDFS inference rules" ;
+    rdfs:domain nemo:NemoReasoner ;
+    rdfs:range rdfs:Literal .

@@ -1,0 +1,48 @@
+% Sample Nemo datalog rules for testing the integration
+% This demonstrates basic inference patterns that can be used with RDF data
+
+% Export the predicates we want to infer
+@export type :- csv{}.
+@export subClassOf :- csv{}.
+@export ancestor :- csv{}.
+@export grandparent :- csv{}.
+@export hasSibling :- csv{}.
+
+% Basic RDFS rules that work with RDF data directly
+
+% Subclass transitivity
+subClassOf(?X, ?Z) :- subClassOf(?X, ?Y), subClassOf(?Y, ?Z).
+
+% Type inference from subclass
+type(?X, ?Y) :- type(?X, ?Z), subClassOf(?Z, ?Y).
+
+% Subproperty transitivity
+subPropertyOf(?X, ?Z) :- subPropertyOf(?X, ?Y), subPropertyOf(?Y, ?Z).
+
+% Property inference from subproperty
+P(?X, ?Y) :- Q(?X, ?Y), subPropertyOf(Q, P).
+
+% Domain inference
+type(?X, ?C) :- P(?X, ?Y), domain(P, ?C).
+
+% Range inference
+type(?Y, ?C) :- P(?X, ?Y), range(P, ?C).
+
+% Symmetric property inference
+P(?Y, ?X) :- P(?X, ?Y), symmetric(P).
+
+% Transitive property inference
+P(?X, ?Z) :- P(?X, ?Y), P(?Y, ?Z), transitive(P).
+
+% Example family relationship rules - using simple predicate names
+grandparent(?X, ?Z) :- hasParent(?X, ?Y), hasParent(?Y, ?Z).
+
+ancestor(?X, ?Y) :- hasParent(?X, ?Y).
+ancestor(?X, ?Z) :- hasParent(?X, ?Y), ancestor(?Y, ?Z).
+
+% Sibling relationship (using hasParent)
+hasSibling(?X, ?Y) :- hasParent(?Z, ?X), hasParent(?Z, ?Y), ?X != ?Y.
+
+% Teacher-student relationship inference
+teaches(?X, ?Y) :- isStudentOf(?Y, ?X).
+isStudentOf(?X, ?Y) :- teaches(?Y, ?X).

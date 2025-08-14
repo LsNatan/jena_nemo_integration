@@ -1,0 +1,65 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix ex:    <http://example.org/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+# Sample ontology with class hierarchy
+ex:Person rdf:type rdfs:Class .
+ex:Student rdf:type rdfs:Class ;
+    rdfs:subClassOf ex:Person .
+ex:Teacher rdf:type rdfs:Class ;
+    rdfs:subClassOf ex:Person .
+ex:Professor rdf:type rdfs:Class ;
+    rdfs:subClassOf ex:Teacher .
+
+# Property definitions
+ex:hasParent rdf:type rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Person .
+
+ex:hasSibling rdf:type rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Person ;
+    rdf:type owl:SymmetricProperty .
+
+ex:teaches rdf:type rdf:Property ;
+    rdfs:domain ex:Teacher ;
+    rdfs:range ex:Student .
+
+ex:isStudentOf rdf:type rdf:Property ;
+    rdfs:domain ex:Student ;
+    rdfs:range ex:Teacher .
+
+# Sample individuals and facts
+ex:alice rdf:type ex:Student ;
+    foaf:name "Alice Smith" ;
+    ex:hasParent ex:john ;
+    ex:hasSibling ex:bob .
+
+ex:bob rdf:type ex:Student ;
+    foaf:name "Bob Smith" ;
+    ex:hasParent ex:john ;
+    ex:hasParent ex:mary .
+
+ex:charlie rdf:type ex:Professor ;
+    foaf:name "Charlie Brown" ;
+    ex:teaches ex:alice ;
+    ex:teaches ex:bob .
+
+ex:john rdf:type ex:Person ;
+    foaf:name "John Smith" ;
+    ex:hasParent ex:grandpa .
+
+ex:mary rdf:type ex:Person ;
+    foaf:name "Mary Smith" .
+
+ex:grandpa rdf:type ex:Person ;
+    foaf:name "Grandpa Smith" .
+
+# Additional relationships that should be inferred:
+# - ex:alice should be inferred as ex:Person (through subClassOf)
+# - ex:bob should be inferred as ex:Person (through subClassOf)  
+# - ex:charlie should be inferred as ex:Teacher and ex:Person (through subClassOf)
+# - ex:alice and ex:bob should have symmetric sibling relationship
+# - Domain/range constraints should infer additional types

@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.4.2
+Build-Jdk-Spec: 17
+Specification-Title: Apache Jena - Fuseki Server Main
+Specification-Version: 5.5
+Specification-Vendor: Apache Jena
+Implementation-Title: Apache Jena - Fuseki Server Main
+Implementation-Version: 5.5.0-SNAPSHOT
+Implementation-Vendor: Apache Jena
+Automatic-Module-Name: org.apache.jena.fuseki.main
+

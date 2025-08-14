@@ -1,0 +1,25 @@
+# Cursor Rules for Jena-Nemo Integration Project
+
+## Chat Context Rules
+- Always include copilot-instructions.md in chat context when available
+- Include relevant Java files when discussing code changes
+- Include test files when discussing testing scenarios
+- Include configuration files when discussing setup or deployment
+
+## Code Style Guidelines
+- Follow Java naming conventions
+- Use meaningful variable and method names
+- Add appropriate comments for complex logic
+- Maintain consistent indentation and formatting
+
+## Project-Specific Guidelines
+- Avoid hardcoded names in examples and test data
+- Use generic, descriptive names for classes and individuals
+- Follow RDF/OWL best practices when working with semantic data
+- Maintain compatibility with both Jena and Nemo frameworks
+
+## File Organization
+- Keep example data in the examples/ directory
+- Maintain test files alongside source code
+- Use appropriate package structure for Java files
+- Keep configuration files in the project root or dedicated config directories

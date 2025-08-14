@@ -1,0 +1,10 @@
+@output grandparent .
+
+% Facts
+hasParent(alice, john).
+hasParent(bob, john).
+hasParent(bob, mary).
+hasParent(john, grandpa).
+
+% Rules
+grandparent(X, Z) :- hasParent(X, Y), hasParent(Y, Z).

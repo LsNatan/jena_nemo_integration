@@ -1,0 +1,58 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ja:      <http://jena.hpl.hp.com/2005/11/Assembler#> .
+@prefix fuseki:  <http://jena.apache.org/fuseki#> .
+@prefix ex:      <http://example.org/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix :        <#> .
+
+# Fuseki server configuration with inline data
+:service rdf:type fuseki:Service ;
+    fuseki:name "inline-data" ;
+    fuseki:serviceQuery "sparql" ;
+    fuseki:serviceUpdate "update" ;
+    fuseki:serviceReadWriteGraphStore "data" ;
+    fuseki:dataset :dataset .
+
+# Dataset with inline data
+:dataset rdf:type ja:DatasetTxnMem ;
+    ja:defaultGraph :graph .
+
+# Graph with inline data
+:graph rdf:type ja:MemoryModel ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:alice ;
+        rdf:predicate ex:hasParent ;
+        rdf:object ex:john
+    ] ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:bob ;
+        rdf:predicate ex:hasParent ;
+        rdf:object ex:john
+    ] ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:bob ;
+        rdf:predicate ex:hasParent ;
+        rdf:object ex:mary
+    ] ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:alice ;
+        rdf:predicate rdf:type ;
+        rdf:object ex:Student
+    ] ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:bob ;
+        rdf:predicate rdf:type ;
+        rdf:object ex:Student
+    ] ;
+    ja:data [
+        a rdf:Statement ;
+        rdf:subject ex:charlie ;
+        rdf:predicate rdf:type ;
+        rdf:object ex:Professor
+    ] .

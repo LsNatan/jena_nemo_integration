@@ -1,0 +1,106 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ja:      <http://jena.hpl.hp.com/2005/11/Assembler#> .
+@prefix fuseki:  <http://jena.apache.org/fuseki#> .
+@prefix nemo:    <http://nemo.org/reasoner#> .
+@prefix :        <#> .
+
+# Fuseki server configuration with Nemo reasoning
+:service rdf:type fuseki:Service ;
+    fuseki:name "nemo-reasoned" ;
+    fuseki:serviceQuery "sparql" ;
+    fuseki:serviceUpdate "update" ;
+    fuseki:serviceReadWriteGraphStore "data" ;
+    fuseki:dataset :dataset .
+
+# Dataset with Nemo inference
+:dataset rdf:type ja:DatasetTxnMem ;
+    ja:defaultGraph :infGraph .
+
+# Inference graph using Nemo reasoner
+:infGraph rdf:type ja:InfModel ;
+    ja:reasoner :nemoReasoner ;
+    ja:baseModel :baseModel .
+
+# Nemo reasoner configuration
+:nemoReasoner rdf:type nemo:NemoReasoner ;
+    nemo:rulesText """% Sample Nemo datalog rules for testing the integration
+% This demonstrates basic inference patterns that can be used with RDF data
+
+% Export the predicates we want to infer
+@export type :- csv{}.
+@export subClassOf :- csv{}.
+@export ancestor :- csv{}.
+@export grandparent :- csv{}.
+@export hasSibling :- csv{}.
+
+% Basic RDFS rules that work with RDF data directly
+
+% Subclass transitivity
+subClassOf(?X, ?Z) :- subClassOf(?X, ?Y), subClassOf(?Y, ?Z).
+
+% Type inference from subclass
+type(?X, ?Y) :- type(?X, ?Z), subClassOf(?Z, ?Y).
+
+% Subproperty transitivity
+subPropertyOf(?X, ?Z) :- subPropertyOf(?X, ?Y), subPropertyOf(?Y, ?Z).
+
+% Property inference from subproperty
+P(?X, ?Y) :- Q(?X, ?Y), subPropertyOf(Q, P).
+
+% Domain inference
+type(?X, ?C) :- P(?X, ?Y), domain(P, ?C).
+
+% Range inference
+type(?Y, ?C) :- P(?X, ?Y), range(P, ?C).
+
+% Symmetric property inference
+P(?Y, ?X) :- P(?X, ?Y), symmetric(P).
+
+% Transitive property inference
+P(?X, ?Z) :- P(?X, ?Y), P(?Y, ?Z), transitive(P).
+
+% Example family relationship rules - using simple predicate names
+grandparent(?X, ?Z) :- hasParent(?X, ?Y), hasParent(?Y, ?Z).
+
+ancestor(?X, ?Y) :- hasParent(?X, ?Y).
+ancestor(?X, ?Z) :- hasParent(?X, ?Y), ancestor(?Y, ?Z).
+
+% Sibling relationship (using hasParent)
+hasSibling(?X, ?Y) :- hasParent(?Z, ?X), hasParent(?Z, ?Y), ?X != ?Y.
+
+% Teacher-student relationship inference
+teaches(?X, ?Y) :- isStudentOf(?Y, ?X).
+isStudentOf(?X, ?Y) :- teaches(?Y, ?X).""" ;
+    nemo:generateRDFSRules true ;
+    nemo:derivationLogging true .
+
+# Base model with sample data
+:baseModel rdf:type ja:MemoryModel ;
+    ja:data <file:examples/sample-data.ttl> .
+
+# Alternative configuration using inline rules
+:service2 rdf:type fuseki:Service ;
+    fuseki:name "nemo-inline" ;
+    fuseki:serviceQuery "sparql" ;
+    fuseki:dataset :dataset2 .
+
+:dataset2 rdf:type ja:DatasetTxnMem ;
+    ja:defaultGraph :infGraph2 .
+
+:infGraph2 rdf:type ja:InfModel ;
+    ja:reasoner :nemoReasoner2 ;
+    ja:baseModel :baseModel .
+
+:nemoReasoner2 rdf:type nemo:NemoReasoner ;
+    nemo:rulesText """% Simple transitivity rules
+@export subClassOf .
+subClassOf(?x, ?z) :- subClassOf(?x, ?y), subClassOf(?y, ?z) .
+
+@export type .
+type(?x, ?y) :- type(?x, ?z), subClassOf(?z, ?y) .
+
+@export hasAncestor .
+hasAncestor(?x, ?y) :- hasParent(?x, ?y) .
+hasAncestor(?x, ?z) :- hasParent(?x, ?y), hasAncestor(?y, ?z) .""" ;
+    nemo:derivationLogging true .

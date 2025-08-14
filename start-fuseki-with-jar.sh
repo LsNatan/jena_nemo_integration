@@ -1,0 +1,1 @@
+java -Djava.library.path=../nemo/target/release -Dlog4j2.configurationFile=log4j2.properties -cp "target/jena-nemo-integration-1.0.0-SNAPSHOT.jar:$(mvn dependency:build-classpath -Dmdep.outputFile=/dev/stdout -q 2>/dev/null)" org.apache.jena.reasoner.nemo.FusekiLauncher

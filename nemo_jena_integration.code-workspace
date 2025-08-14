@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "name": "nemo",
+      "path": "./../nemo",
+    },
+    {
+      "name": "jena",
+      "path": "./../jena"
+    },
+    {
+      "name": "ws.root",
+      "path": "./"
+    }
+  ]
+}
