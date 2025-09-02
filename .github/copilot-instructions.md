@@ -11,7 +11,7 @@ After each change to Rust source files in the `nemo/` project:
 ### Java Code Changes
 After each change to Java source files:
 1. Compile with Maven to ensure the changes are syntactically correct and build successfully
-2. Run: `mvn compile` or `mvn clean compile` in the workspace root directory
+2. Run: ` mvn package -DskipTests` or `mvn clean compile` in the workspace root directory
 
 ## Project Structure
 This workspace contains:

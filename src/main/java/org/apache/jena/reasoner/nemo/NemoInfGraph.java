@@ -304,6 +304,70 @@ public class NemoInfGraph extends BaseInfGraph {
     }
     
     /**
+     * Add multiple triples to the graph and trigger reasoning
+     * @param triples iterator of triples to add
+     */
+    public void addTriples(ExtendedIterator<Triple> triples) {
+        if (triples == null) return;
+        
+        logger.debug("Adding {} triples to Nemo engine", triples.hasNext() ? "multiple" : "0");
+        
+        try {
+            while (triples.hasNext()) {
+                Triple triple = triples.next();
+                addTriple(triple);
+            }
+        } finally {
+            triples.close();
+        }
+        
+        // Trigger reasoning after adding triples
+        if (hasReasoned) {
+            prepare();
+        }
+    }
+    
+    /**
+     * Add a single triple to the graph and trigger reasoning
+     * @param triple the triple to add
+     */
+    public void addTriple(Triple triple) {
+        if (triple == null) return;
+        
+        logger.debug("Adding triple: {}", triple);
+        
+        // Add to base graph
+        if (fdata != null) {
+            fdata.getGraph().add(triple);
+        }
+        
+        // Add to Nemo engine
+        if (nemoEngine != null) {
+            try {
+                // Convert triple to Nemo fact format and extract predicate and terms
+                String subject = NemoDataConverter.nodeToNemoTerm(triple.getSubject());
+                String predicate = NemoDataConverter.extractPredicateName(triple.getPredicate());
+                String object = NemoDataConverter.nodeToNemoTerm(triple.getObject());
+                
+                String[] terms = {subject, object};
+                boolean success = nemoEngine.addFact(predicate, terms);
+                
+                if (success) {
+                    logger.debug("Added fact to Nemo engine: {}({}, {})", predicate, subject, object);
+                } else {
+                    logger.warn("Failed to add fact to Nemo engine: {}({}, {})", predicate, subject, object);
+                }
+            } catch (Exception e) {
+                logger.error("Failed to add fact to Nemo engine", e);
+                throw new ReasonerException("Failed to add fact to Nemo engine", e);
+            }
+        }
+        
+        // Mark that reasoning needs to be performed
+        hasReasoned = false;
+    }
+    
+    /**
      * Clean up resources
      */
     public void dispose() {

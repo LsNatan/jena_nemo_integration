@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuseki Nemo Integration - Access Points</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .endpoint {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .endpoint h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        .endpoint a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .endpoint a:hover {
+            text-decoration: underline;
+        }
+        .description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .status {
+            background: #d5f4e6;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Fuseki Nemo Integration</h1>
+        
+        <div class="status">
+            <h3>✅ Server Status: Running</h3>
+            <p>The Fuseki server with Nemo reasoning integration is running on port 3030.</p>
+        </div>
+
+        <h2>Available Endpoints:</h2>
+        
+        <div class="endpoint">
+            <h3>🔍 SPARQL Query Endpoint</h3>
+            <a href="http://localhost:3030/nemo-reasoned/sparql" target="_blank">http://localhost:3030/nemo-reasoned/sparql</a>
+            <div class="description">Main SPARQL endpoint for querying the reasoned dataset</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>📝 SPARQL Update Endpoint</h3>
+            <a href="http://localhost:3030/nemo-reasoned/update" target="_blank">http://localhost:3030/nemo-reasoned/update</a>
+            <div class="description">Endpoint for SPARQL UPDATE operations</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>💾 Data Endpoint</h3>
+            <a href="http://localhost:3030/nemo-reasoned/data" target="_blank">http://localhost:3030/nemo-reasoned/data</a>
+            <div class="description">Direct access to the dataset (GET/POST/PUT/DELETE)</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>📊 Server Status</h3>
+            <a href="http://localhost:3030/$/ping" target="_blank">http://localhost:3030/$/ping</a>
+            <div class="description">Check if the server is responding</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>📋 Dataset List</h3>
+            <a href="http://localhost:3030/$/datasets" target="_blank">http://localhost:3030/$/datasets</a>
+            <div class="description">List all available datasets</div>
+        </div>
+
+        <h2>Sample SPARQL Queries:</h2>
+        
+        <div class="endpoint">
+            <h3>🔍 Get All Triples (Limit 10)</h3>
+            <a href="http://localhost:3030/nemo-reasoned/sparql?query=SELECT%20*%20WHERE%20%7B%20?s%20?p%20?o%20%7D%20LIMIT%2010" target="_blank">Query Link</a>
+            <div class="description">SELECT * WHERE { ?s ?p ?o } LIMIT 10</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>👥 Find All Persons</h3>
+            <a href="http://localhost:3030/nemo-reasoned/sparql?query=SELECT%20*%20WHERE%20%7B%20?s%20rdf:type%20%3Chttp://example.org/Person%3E%20%7D" target="_blank">Query Link</a>
+            <div class="description">SELECT * WHERE { ?s rdf:type <http://example.org/Person> }</div>
+        </div>
+
+        <div class="endpoint">
+            <h3>🎓 Find All Students</h3>
+            <a href="http://localhost:3030/nemo-reasoned/sparql?query=SELECT%20*%20WHERE%20%7B%20?s%20rdf:type%20%3Chttp://example.org/Student%3E%20%7D" target="_blank">Query Link</a>
+            <div class="description">SELECT * WHERE { ?s rdf:type <http://example.org/Student> }</div>
+        </div>
+
+        <h2>📖 How to Use:</h2>
+        <ul>
+            <li><strong>SPARQL Query:</strong> Use the SPARQL endpoint to run queries against the reasoned dataset</li>
+            <li><strong>Web Interface:</strong> Unfortunately, the Fuseki web interface isn't working, but you can use these direct endpoints</li>
+            <li><strong>Programmatic Access:</strong> Use these URLs in your applications to access the data</li>
+            <li><strong>Testing:</strong> Click on the query links above to test the endpoints</li>
+        </ul>
+
+        <h2>🔧 Troubleshooting:</h2>
+        <ul>
+            <li>If you get a 404 error, make sure the server is running</li>
+            <li>Check the server logs for any error messages</li>
+            <li>The SPARQL endpoint should return JSON results</li>
+            <li>You can also use tools like curl or Postman to test the endpoints</li>
+        </ul>
+    </div>
+</body>
+</html>
+

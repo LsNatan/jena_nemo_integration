@@ -64,4 +64,15 @@ public class NemoVocabulary {
     
     /** Property for enabling automatic OWL rule generation */
     public static final Property generateOWLRules = property("generateOWLRules");
+    
+    // Additional properties for dataset configuration
+    
+    /** Property for enabling incremental reasoning */
+    public static final Property incrementalReasoning = property("incrementalReasoning");
+    
+    /** Property for specifying the data file path */
+    public static final Property dataFile = property("dataFile");
+    
+    /** Property for specifying the reasoner configuration */
+    public static final Property reasoner = property("reasoner");
 }

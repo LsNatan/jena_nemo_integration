@@ -18,9 +18,28 @@ public class NemoEngineJNI {
     
     static {
         try {
-            System.loadLibrary("nemo_jni");
+            // Try to load from the current working directory first
+            String libraryPath = System.getProperty("java.library.path");
+            if (libraryPath != null && !libraryPath.isEmpty()) {
+                // Try to load from java.library.path
+                System.loadLibrary("nemo_jni");
+            } else {
+                // Try to load from current directory
+                System.load("./libnemo_jni.so");
+            }
         } catch (UnsatisfiedLinkError e) {
-            throw new RuntimeException("Failed to load nemo_jni native library", e);
+            // Try alternative paths
+            try {
+                String currentDir = System.getProperty("user.dir");
+                System.load(currentDir + "/target/classes/libnemo_jni.so");
+            } catch (UnsatisfiedLinkError e2) {
+                try {
+                    String currentDir = System.getProperty("user.dir");
+                    System.load(currentDir + "/../nemo/target/release/libnemo_jni.so");
+                } catch (UnsatisfiedLinkError e3) {
+                    throw new RuntimeException("Failed to load nemo_jni native library from any location", e3);
+                }
+            }
         }
     }
     

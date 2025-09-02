@@ -1,0 +1,7 @@
+% Simple test rules to debug the issue
+@export ancestor :- csv{}.
+@export grandparent :- csv{}.
+
+% Very simple rules that should fire
+ancestor(X, Y) :- hasParent(X, Y).
+grandparent(X, Z) :- hasParent(X, Y), hasParent(Y, Z).
